@@ -55,22 +55,31 @@ releases/词光-WordAtlas-v1.0.apk
 | 应用 ID | `com.evan.wordatlas` |
 | 应用名 | 词光 |
 | WebDir | `dist`（`capacitor.config.ts`） |
-| 签名证书 | `android-signing/word-atlas.jks` |
+| 签名证书 | `android-signing/word-atlas.jks`（不入库，需自行生成） |
 | 证书别名 | `wordatlas` |
-| 证书密码 | `wordatlas123`（store 与 key 同密码） |
+| 证书密码 | 见你本机 `android/keystore.properties`（**勿提交到公开仓库**） |
 | 签名配置 | `android/keystore.properties` + `android/app/build.gradle` |
 | Vite 资源路径 | `base` 由 `TAURI_ENV_PLATFORM` 决定用 `./`，Web 部署用 `ATLAS_BASE` |
 
 ## 签名证书若丢失，重建命令
 
 ```bash
+# 把 <你的密码> 替换成自己设定的密码（store 与 key 可用同一密码）
 keytool -genkey -v -keystore android-signing/word-atlas.jks \
   -alias wordatlas -keyalg RSA -keysize 2048 -validity 10000 \
-  -storepass wordatlas123 -keypass wordatlas123 \
+  -storepass <你的密码> -keypass <你的密码> \
   -dname "CN=Word Atlas, OU=Evan, O=Personal, L=Shenzhen, ST=Guangdong, C=CN"
 ```
 
-重建后需同步更新 `android/keystore.properties` 中的 `storeFile` 绝对路径。
+然后把 `android/keystore.properties`（**不要提交**）配置为：
+
+```properties
+password=<你的密码>
+keyAlias=wordatlas
+storeFile=<word-atlas.jks 的绝对路径>
+```
+
+`android/keystore.properties` 与 `android-signing/*.jks` 都已被 `.gitignore` 排除，不会进入公开仓库。
 
 ## 前端更新后重新打包
 

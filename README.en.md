@@ -1,165 +1,85 @@
 <div align="center">
 
-<a href="https://0xlei.tech/words/"><img src="docs/assets/cover-v2.jpg" alt="词光 · Word Atlas — an illustrated world of words" width="100%"></a>
+# Word Atlas · 词光 — Android Port
 
-# Word Atlas · 词光
+**See the word. Hear it. Make it yours — now in your pocket.**
 
-**See the word. Hear it. Make it yours.**
+An Android port of the open-source [Word Atlas (词光)](https://github.com/designfuchen/word-atlas) project: the pure React frontend packaged as an offline-capable native APK via Capacitor.
 
-7,298 IELTS words · Original illustrations · UK & US audio · Spaced repetition
-
-[**Try Word Atlas ↗**](https://0xlei.tech/words/)　 /　 [48-second film](docs/assets/launch.mp4)　 /　 [Get the dataset](data/)　 /　 [简体中文](README.md)
-
-[![CI](https://img.shields.io/github/actions/workflow/status/designfuchen/word-atlas/check.yml?branch=main&label=CI&style=flat-square)](https://github.com/designfuchen/word-atlas/actions/workflows/check.yml)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-17283B?style=flat-square)](LICENSE)
 [![Dataset: CC BY 4.0](https://img.shields.io/badge/Dataset-CC_BY_4.0-AD5038?style=flat-square)](CONTENT_LICENSE.md)
-[![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-4B6382?style=flat-square&logo=github)](https://github.com/designfuchen/word-atlas/discussions)
-
-<br>
-
-**Ciguang (Word Atlas) Native iOS App is on the App Store**: 3D Metal Word Galaxy · 7,298 Illustrated IELTS Words · Bilingual Classics & IELTS AI · Import Web Progress<br>[Download Free on App Store](https://apps.apple.com/us/app/id6827459612)　/　[Official Page & 48s Film](https://api.billswise.cn/app/en/)　/　[繁體中文](https://api.billswise.cn/app/tw/)
-
-[![Follow @yangleiocx3](https://img.shields.io/badge/Follow_me-@yangleiocx3-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yangleiocx3)
+[![Platform: Android](https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android)](BUILD.md)
 
 </div>
 
 ---
 
-Word Atlas is an illustrated IELTS vocabulary app for Chinese-speaking learners. Connect words with scenes and pronunciation, practise active recall, and return to them with FSRS spaced repetition. No account required. Learning progress stays on your device.
+## What this is
 
-> **Version scope:** This repository contains the open-source foundation of Word Atlas and its dataset. The hosted website evolves separately and may have different features. The code and dataset here remain available under their respective MIT and CC BY 4.0 licenses.
+Upstream Word Atlas is an illustrated IELTS vocabulary app: 7,298 entries, one illustration per word, UK & US audio, FSRS spaced repetition, a WebGL2 word galaxy — local-first and account-free.
 
-[Preview](#preview) · [Learning loop](#learning-loop) · [Quick start](#quick-start) · [Open dataset](#open-dataset) · [Community showcase](#community-showcase) · [Contributing](#contributing)
+**This repository is its Android port**, aimed at running the tool as a real offline-capable app on a phone. The frontend is the upstream code (React 19 + TypeScript + Vite); the shell is **Capacitor** (Android WebView) — no Rust / Tauri involved.
 
-## Preview
+> Upstream is made by [@designfuchen](https://github.com/designfuchen). This port only handles packaging and mobile adaptation; the dataset and media remain the original authors' work.
 
-### A vocabulary atlas you can listen to and practise with
+## Differences from upstream
 
-<img src="docs/assets/atlas-desktop.jpg" alt="Open-source edition: desktop vocabulary atlas" width="100%">
+| | Upstream | This port |
+| :--- | :--- | :--- |
+| Form | Web app / native iOS app | **Android APK** (WebView shell) |
+| Frontend | React 19 + Vite | Same, upstream code reused |
+| Packaging | — / Tauri (iOS) | **Capacitor 7 + Gradle**, JDK 21 / SDK 36 |
+| Asset paths | Web deployment | Relative `./` for local WebView |
+| Media | Online + cache | Fully bundled into APK for offline use |
 
-<table>
-<tr>
-<td width="50%"><img src="docs/assets/today-mobile.jpg" alt="Daily study plan on mobile" width="100%"></td>
-<td width="50%"><img src="docs/assets/word-mobile.jpg" alt="Illustrated word card with pronunciation and examples" width="100%"></td>
-</tr>
-<tr><td align="center">A plan for today</td><td align="center">A scene for every word</td></tr>
-</table>
+## Build the Android APK
 
-<sub>Actual screenshots of the repository edition. The header is a conceptual brand illustration.</sub>
-
-### Watch your vocabulary take shape
-
-<img src="docs/assets/galaxy.jpg" alt="Vocabulary galaxy showing learning progress across topics" width="100%">
-
-Explore 19 topic groups, rotate and zoom the galaxy, and select a star to open its word card. Brightness reflects learning status. Built with WebGL2, with a fallback for unsupported devices.
-
-<details>
-<summary><b>Watch the 48-second introduction</b></summary>
-
-<a href="docs/assets/launch.mp4"><img src="docs/assets/launch-preview.webp" alt="Watch the Word Atlas introduction" width="100%"></a>
-
-[Play the full film with sound](docs/assets/launch.mp4)
-
-</details>
-
-## Learning loop
-
-| Step | What you do |
-| :--- | :--- |
-| **See** | Explore an illustration, bilingual definitions, two original examples, collocations and usage notes. |
-| **Hear** | Switch between UK and US pronunciation and listen to example sentences. A subset includes audio for the second example. |
-| **Recall** | Practise meaning-to-word, illustrated cloze, listening recognition and spelling. |
-| **Review** | Let FSRS schedule reviews based on your history. Only the first answer counts toward accuracy. |
-| **Keep** | Track progress in the galaxy, practise typing separately, and export or restore your local progress. |
-
-**Local first.** Visited entries and media can be cached for offline use. Export a progress backup before moving to another device.
-
-Listen to a sample: **abandon** — [UK](https://0xlei.tech/words/atlas/audio/uk/abandon.mp3) · [US](https://0xlei.tech/words/atlas/audio/us/abandon.mp3) · [Example](https://0xlei.tech/words/atlas/audio/ex/abandon.mp3).
-
-## Quick start
-
-Requires **Node.js 20+** and npm. This repository includes the full image and audio collection, so the initial download can take time.
+Full guide: [BUILD.md](BUILD.md). Quick start (Git Bash, Windows):
 
 ```bash
-git clone --depth 1 https://github.com/designfuchen/word-atlas.git
-cd word-atlas
+npm ci                 # install frontend deps
+npm run build          # build frontend into dist/
+npx cap sync android   # sync assets into the Android project
+bash build-apk.sh      # compile and sign, produce the APK
+```
+
+Output: `android/app/build/outputs/apk/release/app-release.apk`
+
+**Verified build** (2026-12-13): package `com.evan.wordatlas`, versionName `1.0`, label "词光", minSdk 24 / targetSdk 36, v2 signed, `INTERNET` permission only. The full APK is ~639MB (all illustrations and audio included).
+
+Build settings are pinned in `build-apk.sh` and `BUILD.md`: JDK 21, Android SDK 36, local Gradle 8.14.3, domestic Maven mirrors, Vite relative paths. The first full build is slow (~20 min) due to 37k media files; incremental rebuilds are fast.
+
+> **Note**: the signing keystore (`android-signing/word-atlas.jks`) and password config are excluded by `.gitignore` and are **not in this repo**. Generate your own keystore and configure `android/keystore.properties` before building — see `BUILD.md`.
+
+## Run the frontend locally
+
+Requires Node.js 20+ and npm:
+
+```bash
 npm ci
-npm run dev
+npm run dev            # open http://localhost:5188
+npm test               # unit tests
+npm run check:atlas    # dataset & media validation
 ```
 
-Open **http://localhost:5188**.
+## Data
 
-```bash
-npm test             # Frontend unit tests
-npm run test:py      # Python packaging script unit tests
-npm run check:atlas  # Dataset and media validation
-npm run build        # Production build in dist/
-```
+The full dataset and media are included in this repo:
 
-For a subpath deployment: `ATLAS_BASE=/words/ npm run build`. See the [deployment guide](docs/deployment.md).
-
-> **Local troubleshooting:**
-> - **Port `5188` already in use:** Vite runs with `strictPort: true`. Free port `5188` or launch on another port with `npx vite --port 5189`.
-> - **IPv6 / bind address:** Use `npx vite --host ::` on IPv6 networks; if you have private `.local/` media, bind loopback-only with `npx vite --host 127.0.0.1`.
-
-**Stack:** React 19 · TypeScript · Vite · ts-fsrs · WebGL2
-
-## Open dataset
-
-Use the app as it is, or build your own learning tools, Anki decks and research projects.
-
-| Resource | Repository edition | Download / documentation |
+| Asset | Content | Path |
 | :--- | :--- | :--- |
-| Entries | **7,298**, CEFR A1–C2, 19 topics | [JSON](data/word-atlas.json) · [CSV](data/word-atlas.csv) |
-| Examples | **14,596**, everyday and IELTS contexts, with Chinese translations | [Schema](docs/dataset.md) |
-| Illustrations | **7,298**, 512 px WebP plus thumbnails | [Images](public/atlas/img/) |
-| Recordings | **22,905**, UK/US words and example sentences | [Audio](public/atlas/audio/) |
+| Entries | 7,298, CEFR A1–C2, 19 topics | [JSON](data/word-atlas.json) · [CSV](data/word-atlas.csv) |
+| Examples | 14,596, with Chinese translations | [Schema](docs/dataset.md) |
+| Illustrations | 7,298 WebP + thumbnails | [img/](public/atlas/img/) · [thumb/](public/atlas/thumb/) |
+| Audio | 22,905 UK/US/example readings | [audio/](public/atlas/audio/) |
 
-```python
-import json
-from pathlib import Path
-
-words = json.loads(Path("data/word-atlas.json").read_text(encoding="utf-8"))
-b2_environment = [w for w in words if w["cefr"] == "B2" and w["topic"] == "environment"]
-```
-
-### Provenance and limitations
-
-Text and illustrations were generated for this project using AI; speech was synthesized with ElevenLabs. Automated structure and consistency checks have been performed, but **the entire collection has not been manually reviewed**. Definitions, examples, illustrations or pronunciation may contain errors. This is not an official IELTS list and does not promise score improvements.
-
-[Generation pipeline](docs/pipeline.md) · [Learning model](docs/learning-model.md) · [Scripts](scripts/atlas/)
-
-## Community showcase
-
-Community projects built with Word Atlas code or its open dataset:
-
-| Project | Description | Links |
-| :--- | :--- | :--- |
-| **英语星空 (English Starry Sky)** | Middle-school English vocabulary learning site (PEP curriculum) | [GitHub](https://github.com/wenchester8-droid/english-starry-sky) · [Live site ↗](https://gjenglish.com) |
-| **Word Atlas Russian Edition** | Community-maintained adaptation for Russian-speaking learners | [GitHub](https://github.com/ivkiwi/word-atlas) |
-
-Built something on top of Word Atlas? Share it in [GitHub Discussions](https://github.com/designfuchen/word-atlas/discussions)!
-
-## Contributing
-
-Please include the **word ID, reproduction steps and expected result** when reporting a problem. For vocabulary corrections, reliable dictionary references are welcome.
-
-- [Report an issue](https://github.com/designfuchen/word-atlas/issues/new/choose)
-- [GitHub Discussions](https://github.com/designfuchen/word-atlas/discussions)
-- [Contribution guide](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md)
-
-## License
+## Licenses
 
 | Scope | License |
 | :--- | :--- |
-| Application code | [MIT](LICENSE) |
-| Vocabulary text, illustrations, audio recordings and UI SFX (`public/sfx/`) | [CC BY 4.0](CONTENT_LICENSE.md); credit “Word Atlas contributors（词光）” |
-| Dependencies and fonts | Their respective licenses |
+| Application code (upstream + port changes) | [MIT](LICENSE) |
+| Dataset text, illustrations, audio, SFX | [CC BY 4.0](CONTENT_LICENSE.md), attribution: Word Atlas contributors（词光） |
 
-For academic or curriculum citations, see [CITATION.cff](CITATION.cff).
+Local-first, no account — progress stays on your device. Content was generated with AI and ElevenLabs, not human-reviewed per entry; not an official IELTS word list.
 
----
-
-Made by [@designfuchen](https://github.com/designfuchen). Follow the build on [X · @yangleiocx3](https://x.com/yangleiocx3).
-
-If Word Atlas helps you, consider starring the repository or sharing it with another learner.
+[简体中文](README.md) · [Full build guide](BUILD.md)
