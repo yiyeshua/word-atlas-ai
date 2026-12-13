@@ -1,0 +1,43 @@
+node_modules/
+dist/
+.local/
+.env
+.env.*
+!.env.example
+output/
+*.zip
+.DS_Store
+.playwright-cli/
+*.tsbuildinfo
+
+# ===== Android 打包：构建产物（体积巨大，不入库）=====
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+android/local.properties
+*.iml
+.idea/
+
+# ===== 签名证书与密钥（安全红线：绝不能上传）=====
+android-signing/
+*.jks
+*.keystore
+keystore.properties
+
+# ===== 打包好的 APK / AAB（超过 GitHub 100MB 单文件限制）=====
+*.apk
+*.aab
+releases/
+app-release/
+app-debug/
+
+# ===== 早期 Tauri 尝试的构建产物（可选保留源码，产物不入库）=====
+src-tauri/target/
+src-tauri/gen/
+
+# ===== 上游 CC BY 4.0 媒体资源（体积 600MB+，原项目已有，不重复入库）=====
+# 构建 APK 时如需这些资源，从上游仓库 word-atlas 获取后放回对应目录即可
+public/atlas/audio/
+public/atlas/img/
+public/atlas/thumb/
