@@ -36,8 +36,6 @@ app-debug/
 src-tauri/target/
 src-tauri/gen/
 
-# ===== 上游 CC BY 4.0 媒体资源（体积 600MB+，原项目已有，不重复入库）=====
-# 构建 APK 时如需这些资源，从上游仓库 word-atlas 获取后放回对应目录即可
-public/atlas/audio/
-public/atlas/img/
-public/atlas/thumb/
+# ===== 上游 CC BY 4.0 媒体资源（Evan 要求完整备份，分批入库）=====
+# audio(366MB) / img(185MB) / thumb(70MB) 分三次 commit+push，避免单次 pack 过大
+# 单文件均 < 0.1MB，远低于 GitHub 100MB 限制
